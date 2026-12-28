@@ -7,7 +7,7 @@ HEADERS = {"Accept": "application/json"}
 def test_get_post_success():
     response = requests.get(f"{BASE_URL}/posts/1", headers=HEADERS)
     assert response.status_code == 200
-    assert response.json()["id"] == 1
+    assert response.json()["id"] == 999
 
 
 def test_get_post_not_found():
