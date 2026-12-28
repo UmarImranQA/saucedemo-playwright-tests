@@ -1,0 +1,33 @@
+name: Tests
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install pytest-playwright pytest-html requests
+          python -m playwright install --with-deps chromium
+
+      - name: Run UI suite (SauceDemo)
+        run: python -m pytest test_login.py -v --html=ui-report.html --self-contained-html
+
+      - name: Run API suite (Fake Store)
+        if: always()
+        run: python -m pytest test_api.py -v --html=api-report.html --self-contained-html
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: "*.html"
